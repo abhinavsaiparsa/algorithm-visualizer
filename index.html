@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="url(#grad)" stroke-width="2.5"/>
+                    <circle cx="10" cy="12" r="3" fill="#6c5ce7"/>
+                    <circle cx="22" cy="12" r="3" fill="#00cec9"/>
+                    <circle cx="16" cy="22" r="3" fill="#fd79a8"/>
+                    <line x1="12" y1="13" x2="20" y2="13" stroke="#a29bfe" stroke-width="1.5"/>
+                    <line x1="11" y1="14.5" x2="15" y2="20" stroke="#a29bfe" stroke-width="1.5"/>
+                    <line x1="21" y1="14.5" x2="17" y2="20" stroke="#a29bfe" stroke-width="1.5"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#6c5ce7"/>
+                            <stop offset="1" stop-color="#00cec9"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>AlgoViz</h1>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-mode="graph">
+                    <span class="tab-icon">◉</span> Graph Algorithms
+                </button>
+                <button class="nav-tab" data-mode="recursion">
+                    <span class="tab-icon">↻</span> Recursion
+                </button>
+                <button class="nav-tab" data-mode="sorting">
+                    <span class="tab-icon">▥</span> Sorting
+                </button>
+            </nav>
+            <div class="header-controls">
+                <label class="speed-control">
+                    <span>Speed</span>
+                    <input type="range" id="speedSlider" min="1" max="100" value="50">
+                </label>
+                <button class="btn-icon" id="themeToggle" title="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <!-- Graph Controls -->
+                <div class="panel graph-panel" id="graphPanel">
+                    <h3 class="panel-title">Graph Algorithm</h3>
+                    <div class="algo-selector">
+                        <button class="algo-btn active" data-algo="bfs">BFS</button>
+                        <button class="algo-btn" data-algo="dfs">DFS</button>
+                        <button class="algo-btn" data-algo="dijkstra">Dijkstra</button>
+                        <button class="algo-btn" data-algo="kruskal">Kruskal MST</button>
+                        <button class="algo-btn" data-algo="astar">A* Search</button>
+                    </div>
+
+                    <h3 class="panel-title">Graph Tools</h3>
+                    <div class="tool-selector">
+                        <button class="tool-btn active" data-tool="addNode" title="Add Node">
+                            <span>⊕</span> Add Node
+                        </button>
+                        <button class="tool-btn" data-tool="addEdge" title="Add Edge">
+                            <span>↔</span> Add Edge
+                        </button>
+                        <button class="tool-btn" data-tool="setStart" title="Set Start">
+                            <span>🟢</span> Set Start
+                        </button>
+                        <button class="tool-btn" data-tool="setEnd" title="Set End">
+                            <span>🔴</span> Set End
+                        </button>
+                        <button class="tool-btn" data-tool="delete" title="Delete">
+                            <span>✕</span> Delete
+                        </button>
+                    </div>
+
+                    <div class="edge-weight-control">
+                        <label>Edge Weight</label>
+                        <input type="number" id="edgeWeight" value="1" min="1" max="99">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="directedToggle"> Directed
+                        </label>
+                    </div>
+
+                    <div class="preset-graphs">
+                        <h3 class="panel-title">Presets</h3>
+                        <button class="preset-btn" data-preset="random">Random Graph</button>
+                        <button class="preset-btn" data-preset="grid">Grid Graph</button>
+                        <button class="preset-btn" data-preset="tree">Binary Tree</button>
+                        <button class="preset-btn" data-preset="complete">Complete Graph</button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="runBtn">
+                            <span>▶</span> Run Algorithm
+                        </button>
+                        <button class="btn btn-secondary" id="stepBtn">
+                            <span>⏭</span> Step
+                        </button>
+                        <button class="btn btn-danger" id="resetBtn">
+                            <span>↺</span> Reset
+                        </button>
+                        <button class="btn btn-ghost" id="clearBtn">
+                            <span>🗑</span> Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recursion Controls -->
+                <div class="panel recursion-panel hidden" id="recursionPanel">
+                    <h3 class="panel-title">Recursion Algorithm</h3>
+                    <div class="algo-selector">
+                        <button class="algo-btn active" data-algo="fibonacci">Fibonacci</button>
+                        <button class="algo-btn" data-algo="factorial">Factorial</button>
+                        <button class="algo-btn" data-algo="hanoi">Tower of Hanoi</button>
+                        <button class="algo-btn" data-algo="power">Power(x,n)</button>
+                        <button class="algo-btn" data-algo="nqueens">N-Queens</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Input Value (n)</label>
+                        <input type="number" id="recursionInput" value="6" min="1" max="20">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="runRecursionBtn">
+                            <span>▶</span> Visualize
+                        </button>
+                        <button class="btn btn-secondary" id="stepRecursionBtn">
+                            <span>⏭</span> Step
+                        </button>
+                        <button class="btn btn-danger" id="resetRecursionBtn">
+                            <span>↺</span> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sorting Controls -->
+                <div class="panel sorting-panel hidden" id="sortingPanel">
+                    <h3 class="panel-title">Sorting Algorithm</h3>
+                    <div class="algo-selector">
+                        <button class="algo-btn active" data-algo="mergesort">Merge Sort</button>
+                        <button class="algo-btn" data-algo="quicksort">Quick Sort</button>
+                        <button class="algo-btn" data-algo="heapsort">Heap Sort</button>
+                        <button class="algo-btn" data-algo="bubblesort">Bubble Sort</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Array Size</label>
+                        <input type="range" id="arraySizeSlider" min="5" max="100" value="30">
+                        <span id="arraySizeLabel">30</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="runSortBtn">
+                            <span>▶</span> Sort
+                        </button>
+                        <button class="btn btn-secondary" id="shuffleBtn">
+                            <span>🔀</span> Shuffle
+                        </button>
+                        <button class="btn btn-danger" id="resetSortBtn">
+                            <span>↺</span> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="legend" id="legend">
+                    <h3 class="panel-title">Legend</h3>
+                    <div class="legend-items" id="legendItems">
+                        <div class="legend-item"><span class="legend-dot default"></span> Unvisited</div>
+                        <div class="legend-item"><span class="legend-dot visiting"></span> Exploring</div>
+                        <div class="legend-item"><span class="legend-dot visited"></span> Visited</div>
+                        <div class="legend-item"><span class="legend-dot path"></span> Path</div>
+                        <div class="legend-item"><span class="legend-dot start"></span> Start</div>
+                        <div class="legend-item"><span class="legend-dot end"></span> End</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <section class="canvas-area">
+                <canvas id="mainCanvas"></canvas>
+                <div class="canvas-overlay" id="canvasOverlay">
+                    <p>Click to add nodes, then connect them with edges</p>
+                </div>
+                <!-- Sorting bars container -->
+                <div class="sorting-container hidden" id="sortingContainer"></div>
+                <!-- Recursion tree container -->
+                <div class="recursion-container hidden" id="recursionContainer">
+                    <canvas id="recursionCanvas"></canvas>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <aside class="info-panel" id="infoPanel">
+                <div class="info-section">
+                    <h3 class="panel-title">Algorithm Info</h3>
+                    <div class="algo-info" id="algoInfo">
+                        <h4 id="algoTitle">Breadth-First Search (BFS)</h4>
+                        <p id="algoDescription">Explores all neighbors at the present depth before moving on to nodes at the next depth level.</p>
+                        <div class="complexity-info">
+                            <div class="complexity-item">
+                                <span class="complexity-label">Time</span>
+                                <span class="complexity-value" id="timeComplexity">O(V + E)</span>
+                            </div>
+                            <div class="complexity-item">
+                                <span class="complexity-label">Space</span>
+                                <span class="complexity-value" id="spaceComplexity">O(V)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="panel-title">Execution Log</h3>
+                    <div class="log-container" id="logContainer">
+                        <div class="log-entry info">Ready. Select an algorithm and build your graph.</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="panel-title">Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="statNodes">0</span>
+                            <span class="stat-label">Nodes</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="statEdges">0</span>
+                            <span class="stat-label">Edges</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="statSteps">0</span>
+                            <span class="stat-label">Steps</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="statTime">0ms</span>
+                            <span class="stat-label">Time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pseudocode -->
+                <div class="info-section">
+                    <h3 class="panel-title">Pseudocode</h3>
+                    <pre class="pseudocode" id="pseudocode">
+BFS(graph, start):
+  queue ← [start]
+  visited ← {start}
+  while queue not empty:
+    node ← queue.dequeue()
+    for neighbor in graph[node]:
+      if neighbor not in visited:
+        visited.add(neighbor)
+        queue.enqueue(neighbor)
+                    </pre>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
